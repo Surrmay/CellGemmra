@@ -11,8 +11,8 @@ htmlcov/
 dist/
 build/
 
-# Raw and processed data (do not commit raw datasets)
-data/
+# Raw and processed data (do not commit raw datasets; leading slash avoids matching src/vtb/data/)
+/data/
 *.parquet
 *.soft
 *.soft.gz
