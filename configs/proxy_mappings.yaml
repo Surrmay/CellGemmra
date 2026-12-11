@@ -1,0 +1,27 @@
+# Pre-registered Cytokine / Perturbation Proxy Mappings
+#
+# Schema:
+#   version: int (schema version)
+#   vaccines: mapping from canonical vaccine_id -> metadata & list of proxy mappings
+#     each proxy entry has:
+#       id: str               # unique mapping identifier (e.g., "yf17d_ifng_v1")
+#       is_example: bool      # true ONLY for the schema example row (excluded from runs)
+#       cytokines: list[str]  # uppercase HGNC gene symbols present in CellGemma kg_sentences.json
+#       rationale: str        # one-line biological rationale supplied/approved by human
+#
+# NOTE: Biological mappings MUST be supplied/reviewed by the human (Section 14)
+# and committed + tagged `prereg-v1` BEFORE any CellGemma model inference runs.
+
+version: 1
+
+vaccines:
+  EXAMPLE_VACCINE:
+    pathogen: "Example Pathogen"
+    vaccine_type: "Example Type"
+    adjuvant: "None"
+    cohorts: ["GSE00000"]
+    proxies:
+      - id: "example_ifng_only"
+        is_example: true
+        cytokines: ["IFNG"]
+        rationale: "EXAMPLE ROW ONLY — replace/populate with human-reviewed vaccine proxy mappings."
