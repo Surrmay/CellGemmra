@@ -27,3 +27,18 @@ All non-Section-14 decisions are recorded here with dates and rationale.
 
 5. **Package & CLI Entrypoint**
    - *Decision:* Standard `src/vtb` package layout with `pyproject.toml`, `hatchling` (or `setuptools`) build backend, `typer` CLI registered as `vtb = "vtb.cli:app"`, runnable cross-platform via `uv run vtb <command>`.
+
+6. **Cohort Inclusion Rule & Pre-registered Three-Tier Proxy Design (2026-12-12)**
+   - *Cohort inclusion rule (fixed before inspecting expression results):* Include open NCBI GEO human blood/PBMC vaccination cohorts with `>= 10` subjects having paired pre-vaccination (day 0 / baseline) and day 1 (18–36h post-vaccination) samples, excluding sorted cell subsets, saline placebos, and ex-vivo restimulations.
+   - *Cohorts included:* `TIV` (`GSE48018`, `GSE48023`, `GSE74813`, `GSE48762`), `Pneumovax23` (`GSE48762`), `Zostavax` (`GSE79396`), `RTS,S/AS01` (`GSE89292` RRR arm only, Dose 1 Day 1 vs Pre), `rVSV-ZEBOV` (`GSE97590`), `MRKAd5/HIV` (`GSE22768`, 000hr vs 024hr), `BNT162b2_dose1` (`GSE169159`, BL vs Day1), and `BNT162b2_dose2` (`GSE169159`, Day21 pre-boost vs Day22 1d post-boost; external to 2022 HIPC IS2).
+   - *Cohorts excluded by rule:* `YF17D` (`GSE13485`, n=6 paired D0+D1), `LAIV` (`GSE29615`, D0/D3/D7 only), `MCV4`/`MPSV4` (`GSE52245`, D0/D3/D7 only), `MVA85A` (`GSE40719`, D0/D2/D7 only), `Twinrix` (`GSE65834`, pre-vax only).
+   - *Three proxy tiers to prevent outcome leakage:*
+     - **Tier 1 (Primary):** Uniform 5-cytokine panel (`IFNA1`, `IFNB1`, `IFNG`, `IL6`, `TNF`) applied identically to every vaccine (combinatorial perturbation format verified in model card Best Practices §4).
+     - **Tier 2 (Secondary):** Vaccine-specific primary cytokine proxy verified against primary publications.
+     - **Tier 3 (Upper bound only):** Per-vaccine best score across pre-registered alternatives, explicitly labeled optimistic.
+   - *Prediction-collapse disclosure:* Under `pbmc_reference` context, Tier 1 produces identical predictions across all vaccines (acting as a fixed cytokine signature); only `cohort_prevax` context yields vaccine-specific predictions under Tier 1. Both contexts are evaluated and disclosed.
+
+7. **Deterministic Score Conversion & Fallback Handling**
+   - *CellGemma rank-to-score conversion:* Because `ExpressionDecoder` MLPs are assay-specific and excluded per Section 7, CellGemma's ranked `+GENE` / `-GENE` output list is converted deterministically to `GeneScores` via reciprocal-rank decay: `score(g) = +1 / (1 + rank_idx)` for `+GENE` and `-1 / (1 + rank_idx)` for `-GENE` (first occurrence retained if a gene repeats; `0.0` for unmentioned genes).
+   - *Mean Global prediction:* Uses `decoders/parse/mean_delta_global.json` (human PBMC cytokine screen) as the default mean-shift baseline in `build_prompt`.
+
