@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vax-transfer-bench — Evaluation Report</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>vax-transfer-bench</h1>
+          <p id="claim-boundary" class="small"></p>
+        </div>
+        <button id="theme-toggle" type="button" aria-pressed="false">Toggle theme</button>
+      </div>
+      <div class="banner" role="note" id="banner-text">
+        Research benchmark on public data. Not medical advice and not a prediction of vaccine efficacy or safety.
+      </div>
+      <p id="headline-text" class="headline">Loading evaluation results...</p>
+    </header>
+
+    <section class="card" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Summary Across Held-Out Vaccines</h2>
+      <p class="small">Leave-one-vaccine-out evaluation over the shared gene universe. Best column values are marked <span class="mono">[best]</span>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Predictor</th>
+              <th class="num">Vaccines</th>
+              <th class="num">Spearman (mean)</th>
+              <th class="num">Pearson (mean)</th>
+              <th class="num">Top-50 Enrich</th>
+              <th class="num">Top-100 Enrich</th>
+              <th class="num">Top-200 Enrich</th>
+            </tr>
+          </thead>
+          <tbody id="summary-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="multiples-heading">
+      <h2 id="multiples-heading">Per-Vaccine Performance</h2>
+      <div class="controls-row">
+        <div class="control-group">
+          <label for="multiples-metric">Metric</label>
+          <select id="multiples-metric">
+            <option value="spearman">Spearman rank correlation (primary)</option>
+            <option value="pearson">Pearson correlation (secondary)</option>
+            <option value="top_50_enrichment">Top-50 overlap enrichment</option>
+            <option value="top_100_enrichment">Top-100 overlap enrichment</option>
+            <option value="top_200_enrichment">Top-200 overlap enrichment</option>
+          </select>
+        </div>
+      </div>
+      <div id="multiples-grid" class="multiples-grid"></div>
+      <details style="margin-top: 16px;">
+        <summary>View per-vaccine metrics as accessible data table</summary>
+        <div class="table-wrap" style="margin-top: 8px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Vaccine</th>
+                <th>Predictor</th>
+                <th class="num">Subjects</th>
+                <th class="num">Value</th>
+                <th class="num">95% Bootstrap CI</th>
+                <th class="num">Model Sampling Spread</th>
+              </tr>
+            </thead>
+            <tbody id="per-vaccine-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="detail-heading">
+      <h2 id="detail-heading">Vaccine Detail View</h2>
+      <div class="controls-row">
+        <div class="control-group">
+          <label for="detail-vaccine">Held-out vaccine</label>
+          <select id="detail-vaccine"></select>
+        </div>
+        <div class="control-group">
+          <label for="detail-predictor">Predictor</label>
+          <select id="detail-predictor"></select>
+        </div>
+      </div>
+      <div class="scatter-box">
+        <canvas id="scatter-chart" aria-label="Predicted score versus observed day-1 log2 fold change"></canvas>
+      </div>
+      <div class="gene-columns">
+        <div>
+          <h3>Predicted Top Up (matches highlighted)</h3>
+          <div id="detail-up-genes" class="gene-list"></div>
+        </div>
+        <div>
+          <h3>Observed Top-25 Up</h3>
+          <div id="detail-obs-up-genes" class="gene-list"></div>
+        </div>
+        <div>
+          <h3>Predicted Top Down (matches highlighted)</h3>
+          <div id="detail-down-genes" class="gene-list"></div>
+        </div>
+        <div>
+          <h3>Observed Top-25 Down</h3>
+          <div id="detail-obs-down-genes" class="gene-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="mappings-heading">
+      <h2 id="mappings-heading">Pre-Registered Proxy Mappings</h2>
+      <p id="uniform-mapping-note" class="small"></p>
+      <p id="collapse-note" class="banner" style="margin-top: 8px;"></p>
+      <div class="table-wrap" style="margin-top: 12px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Vaccine</th>
+              <th>Tier</th>
+              <th>Cytokines</th>
+              <th>Pre-registered Rationale</th>
+            </tr>
+          </thead>
+          <tbody id="mappings-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>Methods, Data Sources, and Known Limitations</summary>
+        <p id="meta-summary" class="small" style="margin-top: 12px;"></p>
+        <h3>Included GEO Cohorts (Paired Day-0 and Day-1, N &ge; 10)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cohort ID</th>
+                <th>GEO Series</th>
+                <th>Vaccine</th>
+                <th>Platform / Tissue</th>
+                <th class="num">Paired Subjects</th>
+                <th class="num">Cohort Genes</th>
+              </tr>
+            </thead>
+            <tbody id="cohorts-tbody"></tbody>
+          </table>
+        </div>
+        <h3 style="margin-top: 16px;">Known Limitations</h3>
+        <ul id="limitations-list" class="small"></ul>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="reproduce-heading">
+      <h2 id="reproduce-heading">Reproduce</h2>
+      <p class="small">CPU pipeline (runs without GPU or credentials from a fresh clone):</p>
+      <div class="cmd-row">
+        <pre id="cmd-cpu" style="flex:1;">uv sync --extra dev
+uv run vtb all</pre>
+        <button type="button" data-copy-target="cmd-cpu">Copy</button>
+      </div>
+      <p class="small">Serve report locally (Windows / macOS / Linux):</p>
+      <div class="cmd-row">
+        <pre id="cmd-serve" style="flex:1;">python -m http.server --directory report 8000</pre>
+        <button type="button" data-copy-target="cmd-serve">Copy</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/chart.umd.min.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

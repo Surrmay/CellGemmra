@@ -1,0 +1,332 @@
+/* Quiet scientific notebook theme — 8px spacing grid, 960px single column */
+:root {
+  --bg: #FAFAF7;
+  --surface: #FFFFFF;
+  --border: #E3E1DA;
+  --text: #1B1F22;
+  --muted: #5F656A;
+  --observed: #0E7C86;
+  --model: #B45309;
+  --baseline: #5B6770;
+  --focus: #0E7C86;
+  --banner-bg: #F3F1EA;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1214;
+    --surface: #171B1E;
+    --border: #272D31;
+    --text: #E8E6E1;
+    --muted: #9AA0A5;
+    --observed: #4FB3BC;
+    --model: #F59E0B;
+    --baseline: #8FA0AD;
+    --focus: #4FB3BC;
+    --banner-bg: #1B2024;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0F1214;
+  --surface: #171B1E;
+  --border: #272D31;
+  --text: #E8E6E1;
+  --muted: #9AA0A5;
+  --observed: #4FB3BC;
+  --model: #F59E0B;
+  --baseline: #8FA0AD;
+  --focus: #4FB3BC;
+  --banner-bg: #1B2024;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px 48px;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 8px;
+}
+
+.small {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.banner {
+  background-color: var(--banner-bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--observed);
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.headline {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px;
+}
+
+button,
+select {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+button:hover,
+select:hover {
+  border-color: var(--muted);
+}
+
+button:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.control-group label {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  background-color: var(--banner-bg);
+  font-weight: 600;
+  z-index: 1;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.num {
+  text-align: right;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.best-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 4px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--observed);
+}
+
+.multiples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.mini-chart-card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  background-color: var(--bg);
+}
+
+.mini-chart-box {
+  position: relative;
+  height: 180px;
+}
+
+.scatter-box {
+  position: relative;
+  height: 320px;
+  margin-bottom: 16px;
+}
+
+.gene-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.gene-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.gene-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--bg);
+}
+
+.gene-pill.match {
+  border-color: var(--observed);
+  color: var(--observed);
+  font-weight: 600;
+}
+
+pre {
+  margin: 8px 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--bg);
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 14px;
+}
+
+.cmd-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 16px 8px 32px;
+  }
+  .card {
+    padding: 12px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+}

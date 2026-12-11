@@ -1,0 +1,12 @@
+cohort_id,gse,vaccine_id,vaccine_type,platform_class,adjuvant,tissue,source,n_paired_subjects,n_genes_cohort,n_genes_universe
+GSE48018,GSE48018,TIV,Inactivated,Microarray,False,whole_blood,HIPC_IS2_GEO,107,17856,15561
+GSE48023,GSE48023,TIV,Inactivated,Microarray,False,whole_blood,HIPC_IS2_GEO,104,18311,15561
+GSE74813,GSE74813,TIV,Inactivated,Microarray,False,PBMC,HIPC_IS2_GEO,58,17355,15561
+GSE48762_TIV,GSE48762,TIV,Inactivated,Microarray,False,whole_blood,HIPC_IS2_GEO,16,17879,15561
+GSE48762_Pneumovax23,GSE48762,Pneumovax23,Polysaccharide,Microarray,False,whole_blood,HIPC_IS2_GEO,15,17879,15561
+GSE79396,GSE79396,Zostavax,Live virus,Microarray,False,PBMC,HIPC_IS2_GEO,72,17355,15561
+GSE89292_RRR,GSE89292,RTS_S_AS01,Recombinant protein,Microarray,True,PBMC,HIPC_IS2_GEO,18,17291,15561
+GSE97590,GSE97590,rVSV_ZEBOV,Recombinant Viral Vector,RNA-seq,False,whole_blood,HIPC_IS2_GEO,11,19076,15561
+GSE22768,GSE22768,MRKAd5_HIV,Recombinant Viral Vector,Microarray,False,PBMC,HIPC_IS2_GEO,10,18107,15561
+GSE169159_dose1,GSE169159,BNT162b2_dose1,mRNA-LNP,RNA-seq,True,whole_blood,External_GEO_2021,15,17580,15561
+GSE169159_dose2,GSE169159,BNT162b2_dose2,mRNA-LNP,RNA-seq,True,whole_blood,External_GEO_2021,19,17580,15561
