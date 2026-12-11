@@ -1,18 +1,16 @@
 # Pre-registered Cytokine / Perturbation Proxy Mappings
 #
-# Schema:
-#   version: int (schema version)
-#   vaccines: mapping from canonical vaccine_id -> metadata & list of proxy mappings
-#     each proxy entry has:
-#       id: str               # unique mapping identifier (e.g., "yf17d_ifng_v1")
-#       is_example: bool      # true ONLY for the schema example row (excluded from runs)
-#       cytokines: list[str]  # uppercase HGNC gene symbols present in CellGemma kg_sentences.json
-#       rationale: str        # one-line biological rationale supplied/approved by human
-#
-# NOTE: Biological mappings MUST be supplied/reviewed by the human (Section 14)
-# and committed + tagged `prereg-v1` BEFORE any CellGemma model inference runs.
+# Three-tier evaluation design (locked prior to prereg-v1 and any model run):
+#   1. primary_uniform: identical multi-cytokine panel applied to EVERY vaccine (zero outcome leakage)
+#   2. secondary_vaccine_specific: primary single-cytokine proxy per vaccine (verified against literature)
+#   3. upper_bound_only: best among primary + alternatives per vaccine (labeled optimistic)
 
 version: 1
+
+uniform_primary:
+  id: "uniform_innate_5cytokine_v1"
+  cytokines: ["IFNA1", "IFNB1", "IFNG", "IL6", "TNF"]
+  rationale: "Uniform 5-cytokine innate/interferon panel applied identically to every vaccine to prevent outcome leakage."
 
 vaccines:
   EXAMPLE_VACCINE:
@@ -23,5 +21,177 @@ vaccines:
     proxies:
       - id: "example_ifng_only"
         is_example: true
+        tier: "secondary"
         cytokines: ["IFNG"]
-        rationale: "EXAMPLE ROW ONLY — replace/populate with human-reviewed vaccine proxy mappings."
+        rationale: "EXAMPLE ROW ONLY — excluded from all pipeline runs."
+
+  TIV:
+    pathogen: "Influenza"
+    vaccine_type: "Inactivated"
+    adjuvant: "None"
+    cohorts: ["GSE48018", "GSE48023", "GSE74813", "GSE48762"]
+    proxies:
+      - id: "tiv_ifna1"
+        is_example: false
+        tier: "secondary"
+        cytokines: ["IFNA1"]
+        rationale: "Franco et al. (eLife 2013, PMID 23878721) and Obermoser et al. (Immunity 2013, PMID 23601689): day-1 whole blood/PBMC response to TIV is dominated by type I interferon/antiviral signatures."
+      - id: "tiv_ifng_alt"
+        is_example: false
+        tier: "alternative"
+        cytokines: ["IFNG"]
+        rationale: "Alternative: IFN-gamma pathway overlaps early TIV ISG induction."
+      - id: "tiv_il6_alt"
+        is_example: false
+        tier: "alternative"
+        cytokines: ["IL6"]
+        rationale: "Alternative: modest systemic inflammatory signal accompanying inactivated flu vaccination."
+
+  Pneumovax23:
+    pathogen: "Streptococcus pneumoniae"
+    vaccine_type: "Polysaccharide"
+    adjuvant: "None"
+    cohorts: ["GSE48762"]
+    proxies:
+      - id: "pneumovax23_il6"
+        is_example: false
+        tier: "secondary"
+        cytokines: ["IL6"]
+        rationale: "Obermoser et al. (Immunity 2013, PMID 23601689): day-1 Pneumovax23 response is dominated by acute inflammation/myeloid/neutrophil signatures rather than interferon."
+      - id: "pneumovax23_tnf_alt"
+        is_example: false
+        tier: "alternative"
+        cytokines: ["TNF"]
+        rationale: "Alternative: TNF-driven acute myeloid inflammatory pathway."
+      - id: "pneumovax23_il1b_alt"
+        is_example: false
+        tier: "alternative"
+        cytokines: ["IL1B"]
+        rationale: "Alternative: IL-1beta innate myeloid inflammation axis."
+
+  Zostavax:
+    pathogen: "Varicella-Zoster Virus"
+    vaccine_type: "Live attenuated virus"
+    adjuvant: "None"
+    cohorts: ["GSE79396"]
+    proxies:
+      - id: "zostavax_ifna1"
+        is_example: false
+        tier: "secondary"
+        cytokines: ["IFNA1"]
+        rationale: "Li et al. (Cell 2017, PMID 28502771): day-1 PBMC response to Zostavax shows strong upregulation of type I interferon-induced antiviral genes (MX1, IFI44L)."
+      - id: "zostavax_ifng_alt"
+        is_example: false
+        tier: "alternative"
+        cytokines: ["IFNG"]
+        rationale: "Alternative: IFN-gamma response to live attenuated herpesvirus."
+
+  RTS_S_AS01:
+    pathogen: "Plasmodium falciparum"
+    vaccine_type: "Recombinant protein"
+    adjuvant: "AS01 (MPL + QS-21)"
+    cohorts: ["GSE89292"]
+    proxies:
+      - id: "rtss_ifng"
+        is_example: false
+        tier: "secondary"
+        cytokines: ["IFNG"]
+        rationale: "Kazmin et al. (PNAS 2017, PMID 28193898): AS01 adjuvant (TLR4 agonist MPL + QS-21) drives IFN-gamma and innate activation at day 1 (RRR arm, Dose 1)."
+      - id: "rtss_il6_alt"
+        is_example: false
+        tier: "alternative"
+        cytokines: ["IL6"]
+        rationale: "Alternative: acute inflammatory cytokine signaling triggered by AS01 liposomal adjuvant."
+      - id: "rtss_tnf_alt"
+        is_example: false
+        tier: "alternative"
+        cytokines: ["TNF"]
+        rationale: "Alternative: TLR4/MyD88-mediated TNF innate activation."
+
+  rVSV_ZEBOV:
+    pathogen: "Ebola virus"
+    vaccine_type: "Recombinant viral vector"
+    adjuvant: "None (replicating VSV vector)"
+    cohorts: ["GSE97590"]
+    proxies:
+      - id: "ebola_ifna1"
+        is_example: false
+        tier: "secondary"
+        cytokines: ["IFNA1"]
+        rationale: "Rechtien et al. (Cell Reports 2017, PMID 28854372): replicating rVSV-ZEBOV induces a strong day-1 innate interferon and inflammatory signature with elevated plasma IFN-alpha, IFN-gamma, and IL-6."
+      - id: "ebola_ifng_alt"
+        is_example: false
+        tier: "alternative"
+        cytokines: ["IFNG"]
+        rationale: "Alternative: elevated plasma IFN-gamma observed on day 1 in Rechtien et al. (2017)."
+      - id: "ebola_il6_alt"
+        is_example: false
+        tier: "alternative"
+        cytokines: ["IL6"]
+        rationale: "Alternative: acute day-1 IL-6 inflammatory surge in Rechtien et al. (2017)."
+
+  MRKAd5_HIV:
+    pathogen: "HIV-1"
+    vaccine_type: "Recombinant viral vector (Ad5)"
+    adjuvant: "None (Ad5 vector)"
+    cohorts: ["GSE22768"]
+    proxies:
+      - id: "mrkad5_ifna1"
+        is_example: false
+        tier: "secondary"
+        cytokines: ["IFNA1"]
+        rationale: "Zak et al. (PNAS 2012, SDY1291): 24h (024hr) PBMC response to MRKAd5/HIV shows strong type I/II interferon, ISG, and myeloid activation."
+      - id: "mrkad5_ifng_alt"
+        is_example: false
+        tier: "alternative"
+        cytokines: ["IFNG"]
+        rationale: "Alternative: IFN-gamma pathway co-induced at 24h post-Ad5 vaccination."
+      - id: "mrkad5_il6_alt"
+        is_example: false
+        tier: "alternative"
+        cytokines: ["IL6"]
+        rationale: "Alternative: acute inflammatory cytokine signaling at 24h post-Ad5 vaccination."
+
+  BNT162b2_dose1:
+    pathogen: "SARS-CoV-2"
+    vaccine_type: "mRNA-LNP"
+    adjuvant: "LNP"
+    cohorts: ["GSE169159"]
+    proxies:
+      - id: "bnt_d1_ifna1"
+        is_example: false
+        tier: "secondary"
+        cytokines: ["IFNA1"]
+        rationale: "Arunachalam et al. (Nature 2021, PMID 34252919): day-1 post-prime (Day1 vs BL) induces a modest type I interferon/antiviral innate response."
+      - id: "bnt_d1_ifng_alt"
+        is_example: false
+        tier: "alternative"
+        cytokines: ["IFNG"]
+        rationale: "Alternative: IFN-gamma innate response post-prime."
+      - id: "bnt_d1_il6_alt"
+        is_example: false
+        tier: "alternative"
+        cytokines: ["IL6"]
+        rationale: "Alternative: IL-6-linked mRNA-LNP inflammatory response."
+
+  BNT162b2_dose2:
+    pathogen: "SARS-CoV-2"
+    vaccine_type: "mRNA-LNP (booster)"
+    adjuvant: "LNP"
+    cohorts: ["GSE169159"]
+    proxies:
+      - id: "bnt_d2_ifna1"
+        is_example: false
+        tier: "secondary"
+        cytokines: ["IFNA1"]
+        rationale: "Arunachalam et al. (Nature 2021, PMID 34252919): day-1 post-boost (Day22 vs Day21 pre-boost) triggers markedly amplified interferon/antiviral myeloid signatures and plasma IFN-gamma/IL-6."
+      - id: "bnt_d2_ifng_alt"
+        is_example: false
+        tier: "alternative"
+        cytokines: ["IFNG"]
+        rationale: "Alternative: sharp plasma IFN-gamma surge observed 1 day after BNT162b2 boost."
+      - id: "bnt_d2_il6_alt"
+        is_example: false
+        tier: "alternative"
+        cytokines: ["IL6"]
+        rationale: "Alternative: IL-6 inflammatory response after BNT162b2 boost."

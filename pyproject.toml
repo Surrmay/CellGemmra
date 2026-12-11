@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vax-transfer-bench"
+version = "0.1.0"
+description = "Benchmark testing whether open perturbation-response models (CellGemma) recover day-1 differential expression in human blood after vaccination."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "geoparse>=2.0.4",
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "pyarrow>=15.0.0",
+    "pydantic>=2.6.0",
+    "pyyaml>=6.0.1",
+    "scikit-learn>=1.4.0",
+    "scipy>=1.12.0",
+    "six>=1.16.0",
+    "typer>=0.12.0",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "accelerate>=0.30.0",
+    "bitsandbytes>=0.43.0",
+    "huggingface-hub>=0.23.0",
+    "safetensors>=0.4.3",
+    "torch>=2.3.0",
+    "transformers>=4.48.0",
+]
+dev = [
+    "mypy>=1.10.0",
+    "pandas-stubs>=2.2.0",
+    "pre-commit>=3.7.0",
+    "pytest>=8.2.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.4.0",
+    "types-pyyaml>=6.0.12",
+]
+
+[project.scripts]
+vtb = "vtb.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vtb"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+strict = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["src/vtb"]
+omit = ["src/vtb/predictors/cellgemma_runner.py"]

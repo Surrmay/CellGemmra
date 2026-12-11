@@ -1,0 +1,148 @@
+# Default configuration for vax-transfer-bench
+seed: 42
+
+paths:
+  raw_data_dir: "data/raw"
+  processed_dir: "data/processed"
+  signatures_file: "data/processed/signatures.parquet"
+  cohort_baselines_file: "data/processed/cohort_baselines.parquet"
+  predictions_dir: "results/predictions"
+  metrics_dir: "results/metrics"
+  report_data_file: "report/data/results.json"
+  proxy_mappings_file: "configs/proxy_mappings.yaml"
+
+data:
+  min_paired_subjects: 10
+  day1_window_hours: [18, 36]
+  msigdb_hallmark_url: "https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=MSigDB_Hallmark_2020"
+  cohorts:
+    - cohort_id: "GSE48018"
+      gse: "GSE48018"
+      vaccine_id: "TIV"
+      vaccine_type: "Inactivated"
+      platform_class: "Microarray"
+      adjuvant: false
+      tissue: "whole_blood"
+      source: "HIPC_IS2_GEO"
+      baseline_label: "Day0"
+      day1_label: "Day1"
+    - cohort_id: "GSE48023"
+      gse: "GSE48023"
+      vaccine_id: "TIV"
+      vaccine_type: "Inactivated"
+      platform_class: "Microarray"
+      adjuvant: false
+      tissue: "whole_blood"
+      source: "HIPC_IS2_GEO"
+      baseline_label: "Day0"
+      day1_label: "Day1"
+    - cohort_id: "GSE74813"
+      gse: "GSE74813"
+      vaccine_id: "TIV"
+      vaccine_type: "Inactivated"
+      platform_class: "Microarray"
+      adjuvant: false
+      tissue: "PBMC"
+      source: "HIPC_IS2_GEO"
+      baseline_label: "D0"
+      day1_label: "D1"
+    - cohort_id: "GSE48762_TIV"
+      gse: "GSE48762"
+      vaccine_id: "TIV"
+      vaccine_type: "Inactivated"
+      platform_class: "Microarray"
+      adjuvant: false
+      tissue: "whole_blood"
+      source: "HIPC_IS2_GEO"
+      baseline_label: "0"
+      day1_label: "1"
+      arm_filter: "FLUZONE|Flu|Influenza"
+    - cohort_id: "GSE48762_Pneumovax23"
+      gse: "GSE48762"
+      vaccine_id: "Pneumovax23"
+      vaccine_type: "Polysaccharide"
+      platform_class: "Microarray"
+      adjuvant: false
+      tissue: "whole_blood"
+      source: "HIPC_IS2_GEO"
+      baseline_label: "0"
+      day1_label: "1"
+      arm_filter: "PNEUM|Pneumovax"
+    - cohort_id: "GSE79396"
+      gse: "GSE79396"
+      vaccine_id: "Zostavax"
+      vaccine_type: "Live virus"
+      platform_class: "Microarray"
+      adjuvant: false
+      tissue: "PBMC"
+      source: "HIPC_IS2_GEO"
+      baseline_label: "Visit 1; baseline"
+      day1_label: "Visit 2; day 1 post-vaccination"
+    - cohort_id: "GSE89292_RRR"
+      gse: "GSE89292"
+      vaccine_id: "RTS_S_AS01"
+      vaccine_type: "Recombinant protein"
+      platform_class: "Microarray"
+      adjuvant: true
+      tissue: "PBMC"
+      source: "HIPC_IS2_GEO"
+      baseline_label: "Pre"
+      day1_label: "D1"
+      arm_filter: "^RRR$"
+    - cohort_id: "GSE97590"
+      gse: "GSE97590"
+      vaccine_id: "rVSV_ZEBOV"
+      vaccine_type: "Recombinant Viral Vector"
+      platform_class: "RNA-seq"
+      adjuvant: false
+      tissue: "whole_blood"
+      source: "HIPC_IS2_GEO"
+      baseline_label: "0"
+      day1_label: "1"
+    - cohort_id: "GSE22768"
+      gse: "GSE22768"
+      vaccine_id: "MRKAd5_HIV"
+      vaccine_type: "Recombinant Viral Vector"
+      platform_class: "Microarray"
+      adjuvant: false
+      tissue: "PBMC"
+      source: "HIPC_IS2_GEO"
+      baseline_label: "000hr"
+      day1_label: "024hr"
+    - cohort_id: "GSE169159_dose1"
+      gse: "GSE169159"
+      vaccine_id: "BNT162b2_dose1"
+      vaccine_type: "mRNA-LNP"
+      platform_class: "RNA-seq"
+      adjuvant: true
+      tissue: "whole_blood"
+      source: "External_GEO_2021"
+      baseline_label: "BL"
+      day1_label: "Day1"
+    - cohort_id: "GSE169159_dose2"
+      gse: "GSE169159"
+      vaccine_id: "BNT162b2_dose2"
+      vaccine_type: "mRNA-LNP"
+      platform_class: "RNA-seq"
+      adjuvant: true
+      tissue: "whole_blood"
+      source: "External_GEO_2021"
+      baseline_label: "Day21"
+      day1_label: "Day22"
+
+eval:
+  top_k: [50, 100, 200]
+  bootstrap_resamples: 1000
+  bootstrap_ci: 0.95
+  primary_metric: "spearman"
+  main_baseline: "mean_other_vaccines"
+
+cellgemma:
+  model_id: "google/cellgemma-e4b"
+  decoder_mean_delta: "parse"
+  top_source_genes: 1000
+  n_samples: 5
+  temperature: 0.7
+  max_new_tokens: 8192
+  quantization: "none"
+  require_prereg_tag: "prereg-v1"

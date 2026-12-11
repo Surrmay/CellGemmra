@@ -1,0 +1,16 @@
+<bos><|turn>user
+Examine how the single-cell sample, captured in 'Source:', responds transcriptionally to the perturbation under the stated experimental conditions. You are given the dataset-wide average prediction in 'Mean Global prediction:' and you need to predict the residual from that mean to the true final expression.
+
+IFNA1
+IFNA1 functional IFNAR1
+IFNA1 functional STAT1
+
+IFNG
+IFNG functional IFNGR1
+IFNG functional JAK2
+
+Source: GAPDH STAT1
+
+Mean Global prediction: STAT1 GAPDH
+Target: <turn|>
+<|turn>model
